@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>House Detail</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"/>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="nav&footer.css">
+  <style>
+body {
+  font-family: 'Alata', sans-serif;
+  margin: 0;
+  background: #f9f9f9;
+  color: #222;
+}
+
+
+
+
+
+
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+
+
+
+
+.gallery {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  margin-top: 60px;
+  margin-bottom: 30px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+#thumbGallery img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.4s ease;
+  cursor: pointer;
+}
+
+#thumbGallery img:hover {
+  transform: scale(1.1);
+}
+
+.thumb-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.4s ease;
+  transform-origin: center center;
+  cursor: pointer;
+}
+
+.thumb-frame img:hover {
+  transform: scale(1.1);
+}
+
+.thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.thumb-frame {
+  flex: 0 0 auto;
+  height: 100px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+h2 {
+  margin: 20px 0 10px;
+}
+
+#mainImage {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 5px;
+  background-color: #eee;
+  transition: transform 0.4s ease;
+  transform-origin: center center;
+}
+
+#mainImage:hover {
+  transform: scale(1.1);
+}
+
+.main-image-container {
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+  position: relative;
+}
+
+.expand-icon {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 8px 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.expand-icon:hover {
+  transform: scale(1.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  background-color: white;
+}
+
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background-color: rgb(0, 0, 0);
+  padding: 60px 20px 20px;
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+/* ---------- Modal Thumbnails for Desktop (Row) ---------- */
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.main-slide-wrapper {
+  flex: 1;
+  position: relative;
+  width: 100%;
+}
+
+.modal-slider {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  justify-content: center;
+}
+
+.modal-slide {
+  min-width: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.modal-slide.active {
+  display: flex;
+  position: relative;
+  opacity: 1;
+}
+
+.modal-slide img {
+  height: 400px;
+  object-fit: cover;
+  width: auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.prev,
+.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 40px;
+  color: white;
+  background-color: rgba(0, 0, 0, 0.3);
+  height: 45px;
+  width: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 2;
+  user-select: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.prev:hover,
+.next:hover {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* 🌟 Enhance arrow buttons on hover */
+.prev span,
+.next span {
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
+  display: inline-block;
+}
+
+.prev:hover span,
+.next:hover span {
+  transform: scale(1.2) rotate(-0deg);
+  text-shadow:
+    0 0 8px rgba(255, 255, 255, 0.9),
+    0 0 16px rgba(255, 255, 255, 0.7),
+    0 0 24px rgba(0, 132, 255, 0.6);
+}
+
+
+.close{
+    color: white;
+    font-size: 50px;
+    position: absolute;
+    top: 10px;
+    right: 90px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.close:hover {
+  transform: scale(1.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+
+.modal-thumbs {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  max-width: 100%;
+  padding-top: 10px;
+  scroll-snap-type: x mandatory;
+  gap: 10px;
+}
+
+.modal-thumbs .thumb-wrapper {
+  position: relative;
+  flex: 0 0 auto;
+  height: 80px;
+  width: 100px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.modal-thumbs .thumb-wrapper img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.3s ease, border 0.3s ease;
+  scroll-snap-align: center;
+  will-change: transform;
+}
+
+/* ✅ Hover effect ONLY if not active */
+.modal-thumbs .thumb-wrapper:not(.active-thumb):hover img {
+  transform: scale(1.05);
+}
+
+/* ✅ Active thumb overlay */
+.modal-thumbs .thumb-wrapper.active-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.788);
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+/* ✅ Active border */
+.modal-thumbs .thumb-wrapper.active-thumb img {
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+
+
+
+
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .thumbs {
+    flex-direction: row;
+    height: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .thumb-frame {
+    width: 120px;
+    height: 100px;
+    flex: 0 0 auto;
+  }
+
+  .modal-content {
+    flex-direction: column;
+  }
+
+  .main-slide-wrapper {
+    width: 100%;
+  }
+
+  .modal-thumbs {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-height: none;
+    max-width: 100%;
+    width: 100%;
+    padding-top: 10px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .modal-thumbs img {
+    height: 70px;
+    width: 90px;
+    scroll-snap-align: center;
+  }
+
+  .modal-slide img {
+    height: 300px;
+    width: auto;
+  }
+  .prev, .next{
+    display: none;
+  }
+  .close {
+    top: 1px;
+    right: 25px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    .description {
+      font-size: 15px;
+      margin-bottom: 30px;
+    }
+
+    .details-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .amenities, .pricing-box {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .amenities table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+.amenities td {
+  vertical-align: middle;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+  line-height: 1.4; /* Helps center multi-line text visually */
+}
+/* Align the label column (strong) to the left */
+.amenities td:first-child {
+  text-align: left;
+  white-space: nowrap;
+  padding-right: 20px;
+}
+
+/* Center the second column (value) */
+.amenities td:last-child {
+  text-align: center;
+}
+
+
+    .pricing-box {
+      background: #246BCE;
+      padding: 20px;
+      border-radius: 12px;
+      color: white;
+      font-weight: bold;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .pricing-box .line {
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+      margin: 10px 0;
+    }
+
+    .pricing-box .price-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1rem;
+    }
+
+.enquire-btn {
+  margin-top: auto;
+  padding: 14px 24px;
+  background: linear-gradient(to right, #03b54d, #4caf50);
+  color: white;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: all 0.2s ease;
+
+  /* 3D look */
+  box-shadow: 0 6px #36953a, 0 4px 10px rgba(0, 200, 83, 0.4);
+  position: relative;
+}
+
+/* Hover: slightly lift the button */
+.enquire-btn:hover {
+  background: linear-gradient(to right, #43a047, #2e7d32);
+  transform: translateY(-2px);
+  box-shadow: 0 8px #2e7d32, 0 6px 14px rgba(0, 200, 83, 0.5);
+}
+
+/* Active (when pressed): push button down */
+.enquire-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px #2e7d32, 0 2px 6px rgba(0, 200, 83, 0.4);
+}
+
+
+    @media (max-width: 600px) {
+      .pricing-box {
+        padding: 15px;
+        gap: 10px;
+        font-size: 0.95rem;
+        margin-right: 20px;
+      }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    .map {
+      margin: 40px 0;
+    }
+
+    iframe {
+      width: 100%;
+      height: 300px;
+      border: none;
+      border-radius: 10px;
+    }
+
+
+
+
+
+
+
+
+
+
+
+    .similar-properties h3 {
+      margin-bottom: 20px;
+    }
+
+    .similar-list {
+      display: flex;
+      gap: 15px;
+      overflow-x: auto;
+    }
+
+    .similar-item {
+      flex: 0 0 auto;
+      width: 220px;
+      /* background: white; */
+      /* border-radius: 10px; */
+      overflow: hidden;
+      /* box-shadow: 0 2px 8px rgba(0,0,0,0.1); */
+      text-decoration: none;
+      color: black;
+    }
+
+    .similar-item img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .similar-item .info {
+      padding: 10px;
+    }
+
+    .similar-item h4 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .similar-item p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+
+
+
+  <!-------------------------------------------------------------------- navbar -------------------------------------------------------------------->
+<nav id="navbar">
+  <div class="logo">
+    <img src="images/logo3.png" alt="Logo">
+  </div>
+
+  <div class="menu-toggle" id="menu-toggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html" class="underline-effect">Home</a></li>
+    <li><a href="about.html" class="underline-effect">About</a></li>
+
+    <li class="dropdown">
+      <a href="#">Other Services ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="services-page.html">Plumber</a></li>
+        <li><a href="services-page.html#Electrician">Electrician</a></li>
+        <li><a href="services-page.html#Movers">Movers</a></li>
+      </ul>
+    </li>
+
+    <li><a href="contact.html" class="underline-effect active">Contact</a></li>
+    <li><a href="SignIn.html" class="underline-effect">Sign In</a></li>
+  </ul>
+
+  <button class="login-btn" onclick="location.href='loginpage.html'">Log in</button>
+</nav>
+
+
+
+
+<div class="container">
+  <div class="gallery">
+    <div class="main-image-container">
+      <img id="mainImage" src="" alt="Main house image" />
+      <div class="expand-icon" onclick="openGallery()">🔍</div>
+    </div>
+    <div class="thumbs" id="thumbGallery"></div>
+  </div>
+
+  <div id="slideshowModal" class="modal">
+    <span class="close" onclick="closeGallery()">&times;</span>
+    <div class="modal-content">
+      <div class="main-slide-wrapper">
+        <a class="prev" onclick="plusSlides(-1)"><span>&#10094;</span></a>
+        <div id="modalSlider" class="modal-slider"></div>
+        <a class="next" onclick="plusSlides(1)"><span>&#10095;</span></a>
+      </div>
+      <div class="modal-thumbs" id="modalThumbs"></div>
+    </div>
+  </div>
+
+  <h2 id="houseTitle">Loading...</h2>
+  <p class="description" id="houseDescription">Loading...</p>
+
+  <div class="details-grid">
+    <div class="amenities">
+      <h3>AMENITIES</h3>
+      <table>
+        <tbody id="amenitiesList"></tbody>
+      </table>
+    </div>
+
+    <div class="pricing-box">
+      <div class="price-row">
+        <span>PRICE</span>
+        <span id="housePrice">-</span>
+      </div>
+      <div class="line"></div>
+      <div class="price-row">
+        <span>DURATION</span>
+        <span id="houseDuration">-</span>
+      </div>
+      <div class="line"></div>
+      <div class="price-row">
+        <span>DEPOSIT</span>
+        <span id="houseDeposit">-</span>
+      </div>
+      <button class="enquire-btn">ENQUIRE</button>
+    </div>
+  </div>
+
+  <div class="map">
+    <iframe id="houseMap" src="" allowfullscreen loading="lazy"></iframe>
+  </div>
+
+  <div class="similar-properties">
+    <h3>Similar Properties</h3>
+    <div class="similar-list" id="similarList"></div>
+  </div>
+</div>
+
+
+
+
+
+
+
+  <!-------------------------------------------------------------------- footer -------------------------------------------------------------------->
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-column about">
+      <h3><span class="logo">My SmartHome Finder</h3>
+      <p>Find your perfect space with ease. Whether you're looking for a cozy apartment, a family home, or a luxury getaway, we connect you to verified listings with trusted amenities and transparent pricing. Your next home is just a click away.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h4>EXPLORE</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services-page.html">Other Services </a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="SignIn.html">Sign In</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>OTHER SERVICES</h4>
+      <ul>
+        <li><a href="service-details.html?service=plumber">Plumber</a></li>
+        <li><a href="service-details.html?service=electrician">Electrician</a></li>
+        <li><a href="service-details.html?service=movers">Movers</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>CONTACT</h4>
+      <ul class="contact-info">
+        <li><i class="fas fa-map-marker-alt"></i> 254. Nairobi, Buruburu</li>
+        <li><i class="fas fa-phone-alt"></i> (+254) 123 456 789</li>
+        <li><i class="fas fa-envelope"></i> info@H2-Housing.com</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; copyright 2025 by <span class="highlight">My SmartHome Finder Digital Agency</span> | <a href="#">Privacy Policy</a></p>
+  </div>
+</footer>
+
+
+
+
+
+<script src="nav&others.js"></script>
+<script>
+  // ===============================
+  // 🏡 1. Static House Listings Data
+  // ===============================
+  const houseData = [
+    {
+      id: 1,
+      title: "Cozy Condo in Mombasa",
+      description: "Beautifully designed modern condo with ocean views and all amenities.",
+      price: "Ksh 15,000",
+      duration: "1 month",
+      deposit: "Ksh 5,000",
+      map: "https://maps.google.com/maps?q=Mombasa&t=&z=13&ie=UTF8&iwloc=&output=embed",
+      images: [
+        "images/housedesign1.jpg",
+        "images/housedesign2.jpg",
+        "images/housedesign3.jpg",
+        "images/housedesign4.jpg",
+        "images/housedesign5.jpg",
+        "images/housedesign6.jpg",
+        "images/housedesign7.jpg",
+        "images/housedesign8.jpg",
+        "images/housedesign9.jpg",
+        "images/housedesign10.jpg"
+      ],
+      amenities: {
+        Bedrooms: 2,
+        Bathrooms: 1,
+        Water: "Available",
+        "Safety & Security": "Available",
+        Parking: "Available"
+      }
+    },
+
+    // ✅ Second house listing
+    {
+      id: 2,
+      title: "Elegant Villa in Karen",
+      description: "A luxurious villa with a private pool and beautiful gardens.",
+      price: "Ksh 85,000",
+      duration: "1 month",
+      deposit: "Ksh 25,000",
+      map: "https://maps.google.com/maps?q=Karen+Nairobi&t=&z=13&ie=UTF8&iwloc=&output=embed",
+      images: [
+        "images/housedesign2.jpg",
+        "images/housedesign3.jpg",
+        "images/housedesign4.jpg"
+      ],
+      amenities: {
+        Bedrooms: 4,
+        Bathrooms: 3,
+        Water: "Available",
+        "Safety & Security": "24/7 Guarded",
+        Parking: "Private Garage"
+      }
+    }
+  ];
+
+  // ============================================
+  // 🔍 2. Get the ID from the URL (e.g. ?id=1)
+  // ============================================
+  const params = new URLSearchParams(location.search);
+  const id = parseInt(params.get("id"));
+
+  // ==================================================
+  // 🎯 3. Find the selected house based on its ID
+  // ==================================================
+  const house = houseData.find(h => h.id === id);
+
+  // 🔢 Used for tracking modal image slide index
+  let modalIndex = 1;
+
+  // ==================================================
+  // 🖼️ 4. Change the main preview image (on thumbnail click)
+  // ==================================================
+  function changeMainImage(src) {
+    document.getElementById("mainImage").src = src;
+  }
+
+  // ==================================================
+  // 🔓 5. Open the modal gallery and show current slide
+  // ==================================================
+  function openGallery() {
+    const currentSrc = document.getElementById("mainImage").src;
+    const images = house.images.map(img => new URL(img, location.href).href);
+    const currentIndex = images.indexOf(currentSrc);
+
+    modalIndex = currentIndex !== -1 ? currentIndex + 1 : 1;
+
+    document.body.style.overflow = "hidden";
+    document.getElementById("slideshowModal").style.display = "block";
+    showSlides(modalIndex);
+
+    // Scroll to active thumbnail
+    const activeThumb = document.querySelectorAll("#modalThumbs .thumb-wrapper")[modalIndex - 1];
+    if (activeThumb) activeThumb.scrollIntoView({ behavior: "smooth", inline: "center" });
+  }
+
+
+
+  // ==================================================
+  // 🔒 6. Close the modal gallery
+  // ==================================================
+  function closeGallery() {
+    const activeSlide = document.querySelector("#modalSlider .modal-slide.active img");
+    if (activeSlide) {
+      document.getElementById("mainImage").src = activeSlide.src;
+    }
+    document.body.style.overflow = "";
+    document.getElementById("slideshowModal").style.display = "none";
+  }
+
+
+  // ==================================================
+  // ➡️⬅️ 7. Move to the next/previous image in the modal
+  // ==================================================
+  function plusSlides(n) {
+    showSlides(modalIndex += n);
+  }
+
+  // ==================================================
+  // 🔢 8. Jump to a specific image in the modal gallery
+  // ==================================================
+  function goToSlide(n) {
+    modalIndex = n;
+    showSlides(modalIndex);
+  }
+
+  // ==================================================
+  // 🎞️ 9. Display the correct slide and highlight the thumbnail
+  // ==================================================
+  function showSlides(n) {
+    const slides = document.querySelectorAll("#modalSlider .modal-slide");
+    const thumbs = document.querySelectorAll("#modalThumbs .thumb-wrapper");
+
+    if (slides.length === 0) return;
+
+    // Loop around if out of bounds
+    if (n > slides.length) modalIndex = 1;
+    if (n < 1) modalIndex = slides.length;
+
+    // Hide all slides and thumbnails
+    slides.forEach(s => s.classList.remove("active"));
+    thumbs.forEach(t => t.classList.remove("active-thumb"));
+
+    // Show current slide and highlight thumbnail
+    slides[modalIndex - 1].classList.add("active");
+    thumbs[modalIndex - 1].classList.add("active-thumb");
+  }
+
+  // ==================================================
+  // ⌨️ 10. Close modal when Escape key is pressed
+  // ==================================================
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") closeGallery();
+  });
+
+  // ==================================================
+  // 🏷️ 11. If house is found, populate HTML with its data
+  // ==================================================
+  if (house) {
+    // Set main house details
+    document.getElementById("mainImage").src = house.images[0];
+    document.getElementById("houseTitle").textContent = house.title;
+    document.getElementById("houseDescription").textContent = house.description;
+    document.getElementById("housePrice").textContent = house.price;
+    document.getElementById("houseDuration").textContent = house.duration;
+    document.getElementById("houseDeposit").textContent = house.deposit;
+    document.getElementById("houseMap").src = house.map;
+
+    // Fill thumbnail gallery
+    document.getElementById("thumbGallery").innerHTML = house.images.map((img, i) =>
+      `<div class="thumb-frame"><img src="${img}" alt="House ${i+1}" onclick="changeMainImage('${img}')"></div>`
+    ).join("");
+
+    // Fill modal thumbnails
+    document.getElementById("modalThumbs").innerHTML = house.images.map((img, i) =>
+      `<div class="thumb-wrapper"><img src="${img}" alt="Slide ${i+1}" onclick="goToSlide(${i + 1})"></div>`
+    ).join("");
+
+    // Fill modal slides
+    document.getElementById("modalSlider").innerHTML = house.images.map((img, i) =>
+      `<div class="modal-slide"><img src="${img}" alt="Slide ${i+1}"></div>`
+    ).join("");
+
+    // Fill amenities table
+    document.getElementById("amenitiesList").innerHTML = Object.entries(house.amenities).map(
+      ([k, v]) => `<tr><td><strong>${k}</strong></td><td>${v}</td></tr>`
+    ).join("");
+  }
+
+  // ==================================================
+  // 🏘️ 12. Display similar properties (excluding current one)
+  // ==================================================
+  const similarList = document.getElementById("similarList");
+  const similar = houseData.filter(h => h.id !== house.id);
+
+  similarList.innerHTML = similar.map(h => `
+    <a href="?id=${h.id}" class="similar-item">
+      <img src="${h.images[0]}" alt="${h.title}">
+      <div class="info">
+        <h4>${h.title}</h4>
+        <p>${h.price}</p>
+      </div>
+    </a>
+  `).join("");
+</script>
+
+</body>
+</html>

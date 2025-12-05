@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us</title>
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="nav&footer.css">
+
+  <style>
+
+/*-------------------------------------------------------------- Hero Section  --------------------------------------------------------------*/
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* Full screen height */
+  background: url('images/housedesign20.jpg') no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Dark overlay */
+.hero .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55); /* Semi-transparent black */
+  z-index: 1;
+}
+
+/* Centered content */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 20px;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-family: Dafont2,sans-serif;
+  font-size: 1.25rem;
+  /* text-align: left; */
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Responsive text scaling */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+}
+
+.section{
+  overflow: hidden;
+}
+
+
+
+
+/*-------------------------------------------------------------- stats section --------------------------------------------------------------*/
+.about-us {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  background: #0a0f2c;
+  color: white;
+  padding: 60px 10%;
+  gap: 40px;
+}
+
+.about-content {
+  flex: 1 1 45%;
+  max-width: 600px;
+}
+
+.about-content h4 {
+  font-size: 1rem;
+  color: #bbb;
+  margin-bottom: 10px;
+}
+
+.about-content h2 {
+  font-size: 2.5rem;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.about-content p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #aaa;
+}
+
+.about-stats {
+  flex: 1 1 45%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stat {
+  flex: 1 1 40%;
+  text-align: center;
+}
+
+.stat h3 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.stat p {
+  font-size: 0.95rem;
+  color: #ccc;
+}
+
+    @media (max-width: 768px) {
+      .stat h3 {
+        font-size: 1.6rem;
+      }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /*-------------------------------------------------------------- About Section --------------------------------------------------------------*/
+    .section1 {
+      margin-bottom: 30px;
+      margin-top: 10rem;
+      padding: 20px;
+    }
+    .title-small {
+      font-size: 0.9rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+    .title-small::before {
+      content: "";
+      flex: 0 0 30px;
+      height: 2px;
+      background: black;
+      margin-right: 10px;
+    }
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      /* border-bottom: 2px solid black; */
+      display: inline-block;
+      width: 100%;
+    }
+    p {
+      margin-bottom: 10px;
+    }
+    @media (max-width: 768px) {
+    .section1 {
+        margin-top: 10px;
+    }
+    }
+    .about {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+    .about-text {
+      position: relative;
+      flex: 1;
+      min-width: 250px;
+      bottom: 70px;
+    }
+
+    .about-images {
+      flex: 1;
+      position: relative;
+      min-width: 250px;
+    }
+    .about-images img {
+      width: 60%;
+      border-radius: 5px;
+      object-fit: cover;
+      position: absolute;
+    }
+    .about-images img:first-child {
+      bottom: -75px;
+      left: 0;
+      z-index: 1;
+    }
+    .about-images img:last-child {
+      bottom: 0;
+      right: 0;
+      z-index: 2;
+    }
+
+    @media (max-width: 768px) {
+    .about-text {
+      position: static;
+    }
+    .about-images img:last-child {
+      display: none;
+    }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /*-------------------------------------------------------------- Talent section -------------------------------------------------------------- */
+    .section2 {
+      margin-bottom: 50px;
+      margin-top: 2rem;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .talent-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: flex-end;
+    }
+
+    .talent-list {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .talent {
+      text-align: left;
+    }
+
+
+
+    /* Wrapper for shine effect */
+    .icon-wrapper {
+      position: relative;
+      display: inline-block;
+      overflow: hidden; /* Keep shine inside the image */
+    }
+
+    /* Shine effect overlay */
+    .icon-wrapper::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0.6) 0%,
+        rgba(255, 255, 255, 0.2) 60%,
+        transparent 100%
+      );
+      transform: skewX(-25deg);
+      z-index: 2;
+    }
+
+    /* Animate shine on hover */
+    .icon-wrapper:hover::after {
+      animation: shine 0.8s ease forwards;
+    }
+
+    @keyframes shine {
+      100% {
+        left: 125%;
+      }
+    }
+
+ .icon-wrapper img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+
+  /* Change color to blue */
+  filter: brightness(0) saturate(100%) invert(25%) sepia(90%) saturate(500%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
+
+
+
+
+    .talent-images {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+      
+    .talent-images img {
+      width: 100%;
+      border-radius: 5px;
+      object-fit: cover;
+    }
+    .talent-list .title-small, .talent-list h2 {
+      grid-column: span 2;
+    }
+    .talent-images img:first-child {
+      grid-column: span 2;
+    }
+
+
+
+    @media (max-width: 992px) {
+      .talent-section {
+        flex-direction: column;
+      }
+      .talent-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .talent-images {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .talent {
+        text-align: center;
+      }
+      /* .talent-list {
+        grid-template-columns: 1fr;
+      } */
+      .talent-images {
+        grid-template-columns: 1fr;
+      }
+      .talent-images img:first-child {
+        grid-column: span 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .about-images img {
+        position: static;
+        width: 100%;
+      }
+      .about-images {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-------------------------------------------------------------------- navbar -------------------------------------------------------------------->
+<nav id="navbar">
+  <div class="logo">
+    <img src="images/logo3.png" alt="Logo">
+  </div>
+
+  <div class="menu-toggle" id="menu-toggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html" class="underline-effect">Home</a></li>
+    <li><a href="about.html" class="underline-effect active">About</a></li>
+
+    <li class="dropdown">
+      <a href="#">Other Services ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="services-page.html">Plumber</a></li>
+        <li><a href="services-page.html#Electrician">Electrician</a></li>
+        <li><a href="services-page.html#Movers">Movers</a></li>
+      </ul>
+    </li>
+
+    <li><a href="contact.html" class="underline-effect">Contact</a></li>
+    <li><a href="SignIn.html" class="underline-effect">Sign In</a></li>
+  </ul>
+
+  <button class="login-btn" onclick="location.href='loginpage.html'">Log in</button>
+</nav>
+
+
+
+
+
+<!-------------------------------------------------------------------- hero -------------------------------------------------------------------->
+<header class="hero">
+  <div class="overlay"></div>
+  <div class="hero-content pop-up-text">
+    <h1 class="pop-up-text">ABOUT US</h1>
+    <p class="pop-up-text">My SmartHome Finder</p>
+  </div>
+</header>
+
+
+
+
+
+
+<div class="section">
+<!-------------------------------------------------------------- stats section -------------------------------------------------------------->
+<section class="about-us">
+  <div class="about-content hidden-left">
+    <h4>About Us</h4>
+    <h2>
+      Smarter <br />
+      home Renting for <br />
+      Everyone
+    </h2>
+    <p>
+      At My SmartHome Finder, we’re transforming the way people rent and list homes. <br>
+       We connect tenants to verified landlords and showcase properties transparently, making the entire process easy, secure, and stress-free.
+    </p>
+  </div>
+
+<div class="about-stats">
+  <div class="stat">
+    <h3 data-target="40" data-suffix="+">0+</h3>
+    <p>Estates covered</p>
+  </div>
+  <div class="stat">
+    <h3 data-target="14" data-suffix="K +">0K +</h3>
+    <p>Instagram Followers</p>
+  </div>
+  <div class="stat">
+    <h3 data-target="15.3" data-suffix="K +">0K +</h3>
+    <p>Facebook Followers</p>
+  </div>
+  <div class="stat">
+    <h3 data-target="19.4" data-suffix="K +">0K +</h3>
+    <p>TikTok Followers</p>
+  </div>
+</div>
+
+
+</section>
+
+
+
+
+
+  <!-------------------------------------------------------------- About Section-------------------------------------------------------------->
+  <section class="section1 about">
+    <div class="about-images">
+      <img src="images/housedesign17.jpg" class="hidden-left" />
+      <img src="images/housedesign6.jpg" class="hidden-left" />
+    </div>
+    <div class="about-text  hidden-right">
+      <div class="title-small">ABOUT US</div>
+      <h2>Our Business</h2>
+      <p>At My SmartHome Finder, we make finding and renting homes simple, transparent, and stress-free. <br>
+         Our platform connects tenants with verified landlords, letting you discover, compare, and secure properties from anywhere. <br>
+         Landlords can showcase and manage listings with ease, while tenants gain instant access to property details and contacts once verified. Driven by innovation and trust, we’re creating a smarter, safer, and more convenient way to rent or list homes.</p>
+    </div>
+  </section>
+
+
+</div>
+
+
+
+
+
+
+
+
+  <!--------------------------------------------------------------I'm Talented Section -------------------------------------------------------------->
+  <section class="section2 talent-section">
+    
+<div class="talent-list">
+  <div class="title-small hidden-left">Houses categories </div>
+  <h2>Categories</h2>
+
+  <div class="talent hidden-left">
+    <div class="icon-wrapper">
+      <img src="images\house_2163406.png" alt="House Complex">
+    </div>
+    <h3>House Complex</h3>
+    <p>Discover large residential complexes ideal for families or groups, <br>
+       with multiple units and shared amenities—all verified and easy to book through My SmartHome Finder.</p>
+  </div>
+
+  <div class="talent hidden-left">
+    <div class="icon-wrapper">
+      <img src="images\flat_1684070.png" alt="Apartment">
+    </div>
+    <h3>Apartment</h3>
+    <p>Find modern, affordable apartments in prime locations. <br>
+       Compare options, view verified details, and secure your next home seamlessly</p>
+  </div>
+
+  <div class="talent hidden-left">
+    <div class="icon-wrapper">
+      <img src="images\townhouse_16949017.png" alt="Townhome">
+    </div>
+    <h3>Townhome</h3>
+    <p>Browse stylish townhomes offering comfort and privacy with a community feel.  <br>
+      Perfect for tenants seeking a balanced lifestyle</p>
+  </div>
+
+  <div class="talent hidden-left">
+    <div class="icon-wrapper">
+      <img src="images\bungalow.png" alt="Bungalow">
+    </div>
+    <h3>Bungalow</h3>
+    <p>Explore cozy, stand-alone bungalows with space and tranquility. <br>
+       Verified listings help you rent with confidence.</p>
+  </div>
+</div>
+
+
+    <div class="talent-images hidden-right">
+      <img src="images/housedesign21.jpeg" alt="Talent Image 1" />
+      <!-- <img src="images/housedesign9.jpg" alt="Talent Image 2" />
+      <img src="images/housedesign3.jpg" alt="Talent Image 3" /> -->
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+  <!-------------------------------------------------------------------- footer -------------------------------------------------------------------->
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-column about">
+      <h3><span class="logo">My SmartHome Finder</h3>
+      <p>Find your perfect space with ease. Whether you're looking for a cozy apartment, a family home, or a luxury getaway, we connect you to verified listings with trusted amenities and transparent pricing. Your next home is just a click away.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h4>EXPLORE</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services-page.html">Other Services </a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="SignIn.html">Sign In</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>OTHER SERVICES</h4>
+      <ul>
+        <li><a href="service-details.html?service=plumber">Plumber</a></li>
+        <li><a href="service-details.html?service=electrician">Electrician</a></li>
+        <li><a href="service-details.html?service=movers">Movers</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>CONTACT</h4>
+      <ul class="contact-info">
+        <li><i class="fas fa-map-marker-alt"></i> 254. Nairobi, Buruburu</li>
+        <li><i class="fas fa-phone-alt"></i> (+254) 123 456 789</li>
+        <li><i class="fas fa-envelope"></i> info@H2-Housing.com</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; copyright 2025 by <span class="highlight">My SmartHome Finder Digital Agency</span> | <a href="#">Privacy Policy</a></p>
+  </div>
+</footer>
+
+
+
+
+
+
+<script src="nav&others.js"></script>
+</body>
+</html>

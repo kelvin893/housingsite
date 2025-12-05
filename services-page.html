@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Service Sections</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet">
+  
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      font-family: 'Segoe UI', sans-serif;
+      height: 100%;
+      overflow: hidden;
+      scroll-behavior: smooth;
+    }
+
+    main {
+      height: 100%;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      background-size: cover;
+      background-position: center;
+      scroll-snap-align: start;
+      overflow: hidden;
+    }
+
+    section::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 1;
+    }
+
+    /* Loader */
+    .loader {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      border: 8px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      border-top: 8px solid;
+      animation: spin 1s linear infinite;
+      z-index: 3;
+    }
+    @keyframes spin {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    /* Content */
+    .service-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      padding: 60px 80px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .loaded .service-content { opacity: 1; }
+
+    .service-label {
+      font-family: 'Courier New', monospace;
+      font-size: clamp(18px, 2vw, 28px);
+      margin-bottom: 16px;
+      opacity: 0.8;
+    }
+
+    .service-title {
+      font-size: clamp(40px, 8vw, 100px);
+      font-weight: 900;
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+      margin-bottom: 30px;
+      line-height: 1.1;
+    }
+
+    .service-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .service-btn {
+      padding: 12px 24px;
+      font-family: Alata,sans-serif;
+      font-size: 1rem;
+      border: 2px solid;
+      background: transparent;
+      color: #fff;
+      border-radius: 25px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .service-btn:hover { transform: scale(1.05); }
+
+    /* Section styles */
+    .section-1::before {
+      background: linear-gradient(to right, rgba(0,0,0,0.9), rgba(0,0,0,0.4) 60%, transparent 100%);
+    }
+    .section-1 .loader { border-top-color: #28adff; }
+    .section-1 .service-btn { border-color: #28adff; }
+    .section-1 .service-btn:hover { background: #28adff; }
+
+    .section-2 { justify-content: flex-end; }
+    .section-2::before {
+      background: linear-gradient(to left, rgba(0,0,0,0.9), rgba(0,0,0,0.4) 60%, transparent 100%);
+    }
+    .section-2 .loader { border-top-color: #3cb043; }
+    .section-2 .service-content { text-align: right; align-items: flex-end; }
+    .section-2 .service-buttons { flex-direction: row-reverse; }
+    .section-2 .service-btn { border-color: #3cb043; }
+    .section-2 .service-btn:hover { background: #3cb043; }
+
+    .section-3::before {
+      background: linear-gradient(to right, rgba(0,0,0,0.9), rgba(0,0,0,0.4) 60%, transparent 100%);
+    }
+    .section-3 .loader { border-top-color: #ff9900; }
+    .section-3 .service-btn { border-color: #ff9900; }
+    .section-3 .service-btn:hover { background: #ff9900; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .service-content { width: 100%; padding: 40px; text-align: center; align-items: center; }
+      .service-buttons { justify-content: center; flex-wrap: wrap; gap: 10px; }
+    }
+
+    /* Dark custom scrollbar */
+    main::-webkit-scrollbar { width: 10px; }
+    main::-webkit-scrollbar-track { background: #1a1a1a; }
+    main::-webkit-scrollbar-thumb { background: #444; border-radius: 6px; }
+    main::-webkit-scrollbar-thumb:hover { background: #666; }
+  </style>
+</head>
+<body>
+<main>
+  <section class="section-1" data-bg="images/plumber-img2.jpg">
+    <div class="loader"></div>
+    <div class="service-content">
+      <p class="service-label">services</p>
+      <h1 class="service-title">PLUMBER</h1>
+      <div class="service-buttons">
+        <button class="service-btn" onclick="window.location.href='service-details.html?service=plumber'">More Details</button>
+        <button class="service-btn" onclick="window.location.href='service-details.html?service=plumber#contact'">Book Now</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-2" id="Electrician" data-bg="images/Electrician-img1.jpg">
+    <div class="loader"></div>
+    <div class="service-content">
+      <p class="service-label">services</p>
+      <h1 class="service-title">ELECTRICIAN</h1>
+      <div class="service-buttons">
+        <button class="service-btn" onclick="window.location.href='service-details.html?service=electrician'">More Details</button>
+        <button class="service-btn" onclick="window.location.href='service-details.html?service=electrician#contact'">Book Now</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-3" id="Movers" data-bg="images/Movers-img4.jpg">
+    <div class="loader"></div>
+    <div class="service-content">
+      <p class="service-label">services</p>
+      <h1 class="service-title">MOVERS</h1>
+      <div class="service-buttons">
+        <button class="service-btn" onclick="window.location.href='service-details.html?service=movers'">More Details</button>
+        <button class="service-btn" onclick="window.location.href='service-details.html?service=movers#contact'">Book Now</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ================== IMAGE LOADER ================== */
+document.querySelectorAll("section").forEach(section => {
+  const bg = section.dataset.bg;
+  const img = new Image();
+  img.src = bg;
+  img.onload = () => {
+    section.style.backgroundImage = `url(${bg})`;
+    section.classList.add("loaded");
+    const loader = section.querySelector(".loader");
+    if (loader) loader.remove();
+  };
+});
+
+/* ================== SCROLL HANDLING ================== */
+const sections = document.querySelectorAll("section");
+let currentIndex = 0;
+let isScrolling = false;
+
+function scrollToSection(index) {
+  if (index < 0 || index >= sections.length) return;
+  isScrolling = true;
+  sections[index].scrollIntoView({ behavior: "smooth" });
+  localStorage.setItem("lastSection", index);
+}
+
+function updateIndex() {
+  let closest = 0;
+  let minDist = Infinity;
+  sections.forEach((sec, i) => {
+    const dist = Math.abs(sec.getBoundingClientRect().top);
+    if (dist < minDist) {
+      minDist = dist;
+      closest = i;
+    }
+  });
+  currentIndex = closest;
+  isScrolling = false;
+  localStorage.setItem("lastSection", currentIndex);
+}
+
+document.addEventListener("wheel", e => {
+  if (isScrolling) return;
+  if (e.deltaY > 0) scrollToSection(currentIndex + 1);
+  else if (e.deltaY < 0) scrollToSection(currentIndex - 1);
+});
+
+document.addEventListener("keydown", e => {
+  if (isScrolling) return;
+  if (e.key === "ArrowDown" || e.key === "PageDown") scrollToSection(currentIndex + 1);
+  if (e.key === "ArrowUp" || e.key === "PageUp") scrollToSection(currentIndex - 1);
+});
+
+// Touch swipe
+let touchStartY = 0;
+document.addEventListener("touchstart", e => {
+  touchStartY = e.touches[0].clientY;
+});
+document.addEventListener("touchend", e => {
+  let touchEndY = e.changedTouches[0].clientY;
+  if (isScrolling) return;
+  if (touchStartY - touchEndY > 50) scrollToSection(currentIndex + 1);
+  else if (touchEndY - touchStartY > 50) scrollToSection(currentIndex - 1);
+});
+
+document.querySelector("main").addEventListener("scroll", () => {
+  clearTimeout(window._scrollTimeout);
+  window._scrollTimeout = setTimeout(updateIndex, 150);
+});
+
+/* ================== RESTORE LAST SECTION ================== */
+// window.addEventListener("load", () => {
+//   const lastSection = localStorage.getItem("lastSection");
+
+//   if (lastSection !== null && !isNaN(lastSection)) {
+//     // Delay to ensure DOM & styles are ready
+//     setTimeout(() => {
+//       scrollToSection(parseInt(lastSection, 10), true); 
+//     }, 100);
+//   }
+// });
+
+</script>
+</body>
+</html>

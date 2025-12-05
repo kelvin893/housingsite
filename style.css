@@ -1,0 +1,1109 @@
+ * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html {
+      font-family: 'Alata', sans-serif;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /*--------------------------------------------------------- Navbar ---------------------------------------------------------*/
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: transparent; /* ✅ Transparent by default */
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 15px;
+  z-index: 1000;
+  transition: top 0.4s ease, background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Solid background when scrolled */
+nav.scrolled {
+  background: #246BCE; /* ✅ Blue background */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); /* subtle shadow */
+}
+
+
+.logo img {
+  height: 50px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.nav-links li {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* -------------------- Desktop Dropdown (original style) -------------------- */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(15px);
+  padding: 0;
+  list-style: none;
+  min-width: 180px;
+  border-radius: 8px;
+  z-index: 1000;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: max-height 0.5s ease, opacity 0.4s ease, transform 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dropdown-menu li {
+  width: 90%;
+  text-align: center;
+  margin: 3px 0;
+  transition: width 0.3s ease;
+}
+
+.dropdown-menu li:hover {
+  width: 100%;
+}
+
+.dropdown-menu li a {
+  color: #fff;
+  background-color: #6495ed;
+  border-radius: 2px;
+  text-decoration: none;
+  font-weight: 500;
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dropdown-menu li a:hover {
+  background-color: #4583f4;
+}
+@media (min-width: 769px){
+.dropdown:hover .dropdown-menu {
+  max-height: 500px;
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+  padding: 10px 0;
+}
+}
+.dropdown:hover .dropdown-menu {
+  max-height: 500px;
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+  padding: 10px 0;
+}
+
+/* -------------------- Mobile Layout -------------------- */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background: #fff;
+  border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  /* ---------------- Mobile Menu ---------------- */
+  nav {
+    background: #246BCE;
+  }
+  .nav-links {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    background: #246BCE;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+  }
+
+  /* When menu is active */
+  .nav-links.active {
+    max-height: 90vh; /* almost full screen */
+    opacity: 1;
+    overflow-y: auto; /* scroll if content is too long */
+    padding-bottom: 1rem;
+  }
+
+  /* Center each nav item */
+  .nav-links li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+    width: 100%;
+  }
+
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* ---------------- Dropdown Adjustments ---------------- */
+  .dropdown-menu {
+    position: relative;
+    width: 100%;       
+    max-height: 0;     
+    opacity: 0;
+    border-radius: 1px;
+    overflow: hidden;
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;         /* center all children horizontally */
+    justify-content: center;     /* center all children vertically */
+  }
+
+  /* When dropdown is active */
+  .dropdown-menu.active {
+    max-height: 300px;
+    opacity: 1;
+  }
+
+  /* Dropdown list item styling */
+  .dropdown-menu li,
+  .dropdown-menu li a {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* ✅ Perfect vertical & horizontal centering for dropdown links */
+  .dropdown-menu.active li a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 50px; /* consistent height */
+    text-align: center;
+    padding: 0;
+  }
+
+  /* Center the dropdown trigger */
+  .nav-links li.dropdown {
+    height: auto;
+    flex-direction: column; /* stack trigger and dropdown vertically */
+  }
+
+  .nav-links li.dropdown > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 50px; /* height for trigger */
+    width: 100%;
+    text-align: center;
+  }
+}
+
+
+
+
+
+
+/* -------------------- Original Login Button -------------------- */
+.login-btn {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(to right, #22c0ff, #28adff);
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: 'Segoe UI', sans-serif;
+  cursor: pointer;
+  border: none;
+  transition: all 0.25s ease;
+  transform: translateY(0);
+  box-shadow: 0 6px 12px rgba(34, 192, 255, 0.4);
+  overflow: hidden;
+}
+
+.login-btn:hover {
+  background: linear-gradient(to right, #1fb0e4, #24b1e9);
+  box-shadow: 0 8px 16px rgba(34, 192, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.login-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 8px rgba(34, 192, 255, 0.2);
+}
+
+/* Ripple effect */
+.login-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.login-btn:active::after {
+  animation: ripple 0.6s ease-out;
+}
+
+@keyframes ripple {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 0.6;
+  }
+  100% {
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+  }
+}
+
+/* -------------------- Underline Effect -------------------- */
+.underline-effect {
+  position: relative;
+  padding-bottom: 4px;
+  font-weight: bold;
+}
+
+.underline-effect::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #6495ed;
+  transition: width 0.4s ease, left 0.4s ease;
+}
+
+.underline-effect:hover::after,
+.underline-effect.active::after {
+  width: 100%;
+  left: 0;
+}
+/* -------------------- Mobile & Tablet Underline Adjustments -------------------- */
+@media (max-width: 768px) {
+  .underline-effect::after {
+    height: 2px;
+    width: 0; /* start hidden */
+  }
+
+  .underline-effect:hover::after,
+  .underline-effect.active::after {
+    width: 40%; /* ✅ make it shorter, around the text */
+    left: 30%;  /* ✅ keep it centered under the text */
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+/*  ------------------------------------------------------------------ Header and Background Overlay ------------------------------------------------------------------ */
+header {
+  position: relative;
+  height: 100vh;
+  background: url('images/housedesign1.jpg') no-repeat center center/cover;
+  color: white;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.358);
+  z-index: 1;
+}
+
+
+/* Header content */
+.header-content {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  text-align: center;
+  max-width: 90%;
+  width: 600px;
+}
+
+.header-content h1 {
+  font-size: 2.7rem;
+  margin-bottom: 30px;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+
+
+
+
+/* Search bar container */
+.search-container {
+  width: 100%;
+  max-width: 600px;
+  position: relative;
+}
+
+/* Group input, icons and buttons */
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 50px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  padding: 5px 15px;
+  width: 100%;
+}
+
+.input-group i {
+  color: gray;
+  margin-right: 10px;
+}
+
+
+.input-group input {
+  flex: 1;
+  padding: 12px 15px;
+  border: none;
+  font-size: 1rem;
+  outline: none;
+  border-radius: 50px;
+}
+
+.input-group button {
+  background: linear-gradient(135deg, #4e54c8, #40c9ff);
+  border: none;
+  padding: 12px 20px;
+  border-radius: 30px;
+  margin-left: 8px;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.input-group button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+}
+
+.input-group button:hover::before {
+  left: 130%;
+}
+
+.input-group button:hover {
+  background: linear-gradient(135deg, #3846b0, #3bb6e0);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  transform: scale(1.05);
+}
+.input-group button:disabled {
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+
+.input-group #voiceBtn {
+  background: none;
+  color: #666;
+  font-size: 18px;
+  margin-left: 8px;
+}
+
+/* Icon in search bar */
+.search-container i {
+  margin-right: 10px;
+  color: gray;
+}
+
+/* Suggestions list styled like Google autocomplete */
+#searchInput {
+  flex: 1;
+  padding: 12px 15px;
+  border: none;
+  font-size: 1rem;
+  outline: none;
+  border-radius: 50px;
+}
+#searchButton {
+  background: linear-gradient(to right, #4e54c8, #40c9ff);
+  border: none;
+  padding: 12px 20px;
+  border-radius: 30px;
+  margin-left: 8px;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+#searchButton:hover {
+  background: #fff;
+  color: #4e54c8;
+}
+
+#suggestions-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+#suggestions-list li {
+  padding: 12px 16px;
+  cursor: pointer;
+  color: #333;
+  border-bottom: 1px solid #eee;
+  transition: background 0.2s ease;
+}
+
+#suggestions-list li:hover,
+#suggestions-list li.active {
+  background: #ddd;
+}
+
+#suggestions-list li:last-child {
+  border-bottom: none;
+}
+
+
+/* Highlighted search results */
+.highlighted {
+  background-color: #6495ed; /* cornflower blue */
+  color: white;
+  padding: 8px;
+  border-radius: 6px;
+  transition: background-color 1s ease;
+}
+
+.fading-out {
+  background-color: transparent;
+}
+
+
+
+/* Hide/Show classes */
+.desktop-only {
+  display: block;
+}
+
+.mobile-only {
+  display: none;
+}
+
+
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .desktop-only {
+    display: none;
+  }
+
+  .mobile-only {
+    display: block;
+  }
+
+  .auth-buttons.mobile-only {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+  }
+
+.header-content h1 {
+  font-size: 1.7rem;
+}
+
+
+  .header-content {
+    width: 90%;
+    padding: 0 10px;
+  }
+
+  .search-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 10px 15px;
+    border-radius: 15px;
+  }
+
+  .search-container input {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 1rem;
+    border-radius: 10px;
+  }
+
+  .search-container button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    margin: auto;
+  }
+
+.search-container {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  margin: 0 auto;
+}
+.input-group {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 10px;
+  gap: 10px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.input-group input,
+.input-group button {
+  width: 100%;
+  border-radius: 12px;
+  font-size: 1rem;
+  padding: 12px 15px;
+}
+
+.input-group button {
+  margin-left: 0;
+}
+.input-group i {
+  display: none;
+}
+
+   #suggestions-list {
+    font-size: 15px;
+    border-radius: 0 0 10px 10px;
+  }
+
+  #suggestions-list li {
+    padding: 14px 18px;
+  }
+  #searchButton {
+    margin-left: auto;
+  }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*  ------------------------------------------------------------------ popular-homes style ------------------------------------------------------------------ */
+ .popular-homes {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.popular-homes h2 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+
+.carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.homes-carousel {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 10px 0;
+}
+.homes-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.home-card {
+  flex: 0 0 auto;
+  width: 230px;
+  scroll-snap-align: start;
+}
+
+
+.image-container {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+.image-container img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.home-card:hover .image-container img {
+  transform: scale(1.1);
+}
+
+.image-container img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.home-card h3 {
+  font-size: 1rem;
+  margin: 10px 0 5px;
+}
+
+.home-card p {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+/* Rounded arrow buttons */
+.carousel-arrow {
+  background-color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 1rem;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  transition: background 0.3s ease;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+.carousel-arrow.hidden {
+  display: none;
+}
+.carousel-arrow:hover {
+  background-color: #f1f1f1;
+}
+.carousel-arrow.left {
+  left: -10px;
+}
+.carousel-arrow.right {
+  right: -10px;
+}
+
+
+
+.homes-carousel.dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+
+
+
+/*-------- badge---------- */
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: background 0.3s ease;
+}
+
+/* Available = Green */
+.badge.available {
+  background-color: #28a745;
+}
+
+/* Unavailable = Gray */
+.badge.unavailable {
+  background-color: #999;
+}
+
+/* Optional: subtle hover glow for badges */
+.badge:hover {
+  box-shadow: 0 0 10px rgba(0,0,0,0.25);
+}
+
+
+.home-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .home-card {
+    width: 180px;
+  }
+  .carousel-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .popular-homes h2 {
+    font-size: 1.2rem;
+  }
+  .home-card {
+    width: 160px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*  ------------------------------------------------------------------Parallax container style ------------------------------------------------------------------ */
+.parallax-container {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url('images/housedesign12.jpg') no-repeat center center/cover;
+  perspective: 1px;
+  transform-style: preserve-3d;
+}
+
+/* Parallax content */
+.parallax-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  animation: fadeIn 1.5s ease;
+  color: #fff;
+}
+
+.parallax-content h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.parallax-content p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  opacity: 0.9;
+  transition: transform 0.3s ease;
+}
+
+.parallax-content button {
+  padding: 10px 20px;
+  border: none;
+  background: linear-gradient(to right, #4e54c8, #40c9ff);
+  color: #fff;
+  font-size: 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.parallax-content button:hover {
+  background-color: #595fcc;
+  transform: scale(1.1);
+}
+
+/* Parallax background effect */
+.parallax-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('images/housedesign12.jpg') no-repeat center center/cover;
+  z-index: 1;
+  transform: translateZ(-1px) scale(2); /* Parallax effect */
+  filter: brightness(0.7);
+  transition: transform 0.5s ease, filter 0.3s ease;
+}
+
+.parallax-container:hover::before {
+  transform: translateZ(-1px) scale(2.2);
+  filter: brightness(0.5);
+}
+
+/* Fade-in effect */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/*  ------------------------------------------------------------------ footer style ------------------------------------------------------------------ */
+.site-footer {
+  background-color: #246BCE;
+  /* background: linear-gradient(to right, #4e54c8, #40c9ff); */
+  color: #fff;
+  padding: 60px 20px 20px;
+  position: relative;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+  gap: 40px;
+  justify-content: space-between;
+}
+
+.footer-column {
+  flex: 1 1 200px;
+}
+
+.footer-column h4,
+.about h3 {
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.about h3 {
+  font-size: 24px;
+}
+
+.about p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+  display: inline-block;
+  text-decoration: none;
+  color: #fff;
+  padding-left: 2px;
+  transition: color 0.3s ease, transform 0.25s ease;
+}
+
+.footer-column ul li a:hover {
+  color: #40c9ff;
+  transform: translateX(6px);
+}
+
+
+.social-icons {
+  margin-top: 15px;
+}
+
+.social-icons a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  width: 36px;
+  height: 36px;
+  margin-right: 10px;
+  background-color: #40c9ff;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.social-icons a:hover {
+  background-color: #81dbff;
+}
+
+.contact-info li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.contact-info i {
+  color: #40c9ff;
+  font-size: 16px;
+  min-width: 20px;
+}
+
+.footer-bottom {
+  border-top: 1px solid #fff;
+  margin-top: 40px;
+  padding-top: 20px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.footer-bottom .highlight {
+  color: #40c9ff;
+}
+
+.footer-bottom a {
+  color: #40c9ff;
+  text-decoration: none;
+}
+
+.footer-bottom a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    gap: 30px;
+  }
+}

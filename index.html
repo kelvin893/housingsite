@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My SmartHome Finder</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet">
+
+
+</head>
+<body>
+
+  <!-------------------------------------------------------------------- navbar -------------------------------------------------------------------->
+  <nav id="navbar">
+  <div class="logo">
+    <img src="images/logo3.png" alt="Logo">
+  </div>
+
+  <div class="menu-toggle" id="menu-toggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html" class="underline-effect active">Home</a></li>
+    <li><a href="about.html" class="underline-effect">About</a></li>
+
+    <li class="dropdown">
+      <a href="#">Other Services ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="services-page.html">Plumber</a></li>
+        <li><a href="services-page.html#Electrician">Electrician</a></li>
+        <li><a href="services-page.html#Movers">Movers</a></li>
+      </ul>
+    </li>
+
+    <li><a href="contact.html" class="underline-effect">Contact</a></li>
+    <li><a href="SignIn.html" class="underline-effect">Sign In</a></li>
+  </ul>
+
+  <button class="login-btn" onclick="location.href='loginpage.html'">Log in</button>
+</nav>
+
+
+<header>
+
+
+
+
+  <script>
+    
+// Toggle menu
+const toggle = document.getElementById('menu-toggle');
+const navLinks = document.getElementById('nav-links');
+const dropdownLinks = document.querySelectorAll('.dropdown > a');
+const navbar = document.getElementById('navbar');
+
+// Toggle entire mobile menu
+toggle.addEventListener('click', (e) => {
+  e.stopPropagation();
+  navLinks.classList.toggle('active');
+});
+
+// Mobile dropdown toggle on click
+dropdownLinks.forEach(link => {
+  link.addEventListener('click', (e) => {
+    if (window.innerWidth <= 768) {
+      e.preventDefault();
+      const menu = link.nextElementSibling;
+
+      // Close any other open dropdowns
+      document.querySelectorAll('.dropdown-menu.active').forEach(openMenu => {
+        if (openMenu !== menu) openMenu.classList.remove('active');
+      });
+
+      menu.classList.toggle('active');
+    }
+  });
+});
+
+// Close menu if clicking outside
+document.addEventListener('click', (e) => {
+  if (!navbar.contains(e.target)) {
+    navLinks.classList.remove('active');
+    document.querySelectorAll('.dropdown-menu.active').forEach(menu => {
+      menu.classList.remove('active');
+    });
+  }
+});
+
+// Hide navbar on scroll down
+  let lastScroll = 0;
+  const scrollThreshold = 5; // ✅ Small threshold to prevent flickering
+
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.scrollY;
+
+    // Only run when user scrolls more than the threshold
+    if (Math.abs(currentScroll - lastScroll) > scrollThreshold) {
+      if (currentScroll > lastScroll) {
+        // Scrolling down → Hide navbar
+        navbar.style.top = "-60px";
+      } else {
+        // Scrolling up → Show navbar
+        navbar.style.top = "0";
+      }
+      lastScroll = currentScroll;
+    }
+
+    // Change background when past 100px
+    if (currentScroll > 100) {
+      navbar.classList.add("scrolled");
+    } else {
+      navbar.classList.remove("scrolled");
+    }
+  });
+
+// background solid & transparent
+  window.addEventListener("scroll", function() {
+    const navbar = document.querySelector("nav");
+    const scrollPoint = 500; // ✅ point where background appears
+
+    if (window.scrollY > scrollPoint) {
+      navbar.classList.add("scrolled"); // Add solid background
+    } else {
+      navbar.classList.remove("scrolled"); // Back to transparent
+    }
+  });
+
+  </script>
+
+
+
+
+
+  <!-------------------------------------------------------------------- header-content -------------------------------------------------------------------->
+  <div class="header-content">
+    <h1>Find Your Ideal Home</h1>
+
+  <div class="search-container">
+    <div class="input-group">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search for anything..." autocomplete="off">
+      <button id="searchButton">Search</button>
+      <ul id="suggestions-list"></ul>
+    </div>
+  </div>
+
+
+
+
+  </div>
+</header>
+
+
+
+
+
+
+
+
+
+  <!-------------------------------------------------------------------- popular-homes -------------------------------------------------------------------->
+<section class="popular-homes">
+  <h2>Homes in Nairobi</h2>
+
+  <div class="carousel-wrapper">
+    <button class="carousel-arrow left">&#10094;</button>
+
+           <div class="homes-carousel" id="carousel">
+
+      <a href="house-detail.html?id=1" class="home-link">
+        <div class="home-card">
+          <div class="image-container">
+            <img src="images/housedesign1.jpg" alt="Condo in Mombasa">
+            <span class="badge available">Available</span>
+          </div>
+          <h3>Umoja</h3>
+          <p>KSh 24,328 for 1 month • ★ 5.0</p>
+        </div>
+      </a>
+
+
+
+    <a href="house-detail.html?id=2" class="home-link">
+      <div class="home-card">
+        <div class="image-container">
+          <img src="images/housedesign2.jpg" alt="Apartment in Mombasa">
+            <span class="badge unavailable">Not available</span>
+        </div>
+        <h3>Kayole</h3>
+        <p>KSh 24,328 for 1 month • ★ 5.0</p>
+      </div>
+    </a>
+
+    <a href="house-detail.html?id=3" class="home-link">
+          <div class="home-card">
+            <div class="image-container">
+              <img src="images/housedesign3.jpg" alt="Condo in Mombasa">
+              <span class="badge available">Available</span>
+            </div>
+            <h3>Jogo road</h3>
+            <p>KSh 24,328 for 2 nights • ★ 5.0</p>
+          </div>
+      </a>
+
+          <a href="house-detail.html?id=4" class="home-link">
+      <div class="home-card">
+        <div class="image-container">
+          <img src="images/housedesign4.jpg" alt="Apartment in Mombasa">
+          <span class="badge available">Available</span>
+        </div>
+        <h3>Pipe line</h3>
+        <p>KSh 18,873 for 2 nights • ★ 4.95</p>
+      </div>
+      </a>
+
+<a href="house-detail.html?id=5" class="home-link">      
+      <div class="home-card">
+        <div class="image-container">
+          <img src="images/housedesign5.jpg" alt="Condo in Mombasa">
+          <span class="badge available">Available</span>
+        </div>
+        <h3>Kabete</h3>
+        <p>KSh 24,328 for 2 nights • ★ 5.0</p>
+      </div>
+</a>
+
+<a href="house-detail.html?id=6" class="home-link">   
+      <div class="home-card">
+        <div class="image-container">
+          <img src="images/housedesign6.jpg" alt="Apartment in Mombasa">
+          <span class="badge available">Available</span>
+        </div>
+        <h3>Kasarani</h3>
+        <p>KSh 18,873 for 2 nights • ★ 4.95</p>
+      </div>
+</a>
+
+<a href="house-detail.html?id=7" class="home-link">   
+      <div class="home-card">
+        <div class="image-container">
+          <img src="images/housedesign7.jpg" alt="Condo in Mombasa">
+          <span class="badge available">Available</span>
+        </div>
+        <h3>Donholm</h3>
+        <p>KSh 24,328 for 2 nights • ★ 5.0</p>
+      </div>
+</a>
+
+<a href="house-detail.html?id=8" class="home-link">   
+      <div class="home-card">
+        <div class="image-container">
+          <img src="images/housedesign8.jpg" alt="Apartment in Mombasa">
+          <span class="badge available">Available</span>
+        </div>
+        <h3>Embakasi</h3>
+        <p>KSh 18,873 for 2 nights • ★ 4.95</p>
+      </div>
+</a>
+      <!-- Add more .home-card blocks as needed -->
+    </div>
+
+
+    <button class="carousel-arrow right">&#10095;</button>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-------------------------------------------------------------------- popular-homes -------------------------------------------------------------------->
+<section class="popular-homes">
+  <h2>Homes in Karen</h2>
+
+  <div class="carousel-wrapper">
+    <button class="carousel-arrow left">&#10094;</button>
+
+           <div class="homes-carousel" id="carousel">
+
+      <a href="house-detail.html?id=1" class="home-link">
+        <div class="home-card">
+          <div class="image-container">
+            <img src="images/housedesign1.jpg" alt="Condo in Mombasa">
+            <span class="badge available">Available</span>
+          </div>
+          <h3>Umoja</h3>
+          <p>KSh 24,328 for 1 month • ★ 5.0</p>
+        </div>
+      </a>
+
+
+
+    <a href="house-detail.html?id=2" class="home-link">
+      <div class="home-card">
+        <div class="image-container">
+          <img src="images/housedesign2.jpg" alt="Apartment in Mombasa">
+            <span class="badge available"> Available</span>
+        </div>
+        <h3>Kayole</h3>
+        <p>KSh 24,328 for 1 month • ★ 5.0</p>
+      </div>
+    </a>
+
+    <a href="house-detail.html?id=3" class="home-link">
+          <div class="home-card">
+            <div class="image-container">
+              <img src="images/housedesign3.jpg" alt="Condo in Mombasa">
+              <span class="badge available">Available</span>
+            </div>
+            <h3>Jogo road</h3>
+            <p>KSh 24,328 for 2 nights • ★ 5.0</p>
+          </div>
+      </a>
+
+          <a href="house-detail.html?id=4" class="home-link">
+      <div class="home-card">
+        <div class="image-container">
+          <img src="images/housedesign4.jpg" alt="Apartment in Mombasa">
+          <span class="badge unavailable">Not available</span>
+        </div>
+        <h3>Pipe line</h3>
+        <p>KSh 18,873 for 2 nights • ★ 4.95</p>
+      </div>
+      </a>
+
+<a href="house-detail.html?id=5" class="home-link">      
+      <div class="home-card">
+        <div class="image-container">
+          <img src="images/housedesign5.jpg" alt="Condo in Mombasa">
+          <span class="badge unavailable">Not available</span>
+        </div>
+        <h3>Kabete</h3>
+        <p>KSh 24,328 for 2 nights • ★ 5.0</p>
+      </div>
+</a>
+
+<a href="house-detail.html?id=6" class="home-link">   
+      <div class="home-card">
+        <div class="image-container">
+          <img src="images/housedesign6.jpg" alt="Apartment in Mombasa">
+          <span class="badge available">Available</span>
+        </div>
+        <h3>Kasarani</h3>
+        <p>KSh 18,873 for 2 nights • ★ 4.95</p>
+      </div>
+</a>
+
+<a href="house-detail.html?id=7" class="home-link">   
+      <div class="home-card">
+        <div class="image-container">
+          <img src="images/housedesign7.jpg" alt="Condo in Mombasa">
+          <span class="badge available">Available</span>
+        </div>
+        <h3>Donholm</h3>
+        <p>KSh 24,328 for 2 nights • ★ 5.0</p>
+      </div>
+</a>
+
+<a href="house-detail.html?id=8" class="home-link">   
+      <div class="home-card">
+        <div class="image-container">
+          <img src="images/housedesign8.jpg" alt="Apartment in Mombasa">
+          <span class="badge available">Available</span>
+        </div>
+        <h3>Embakasi</h3>
+        <p>KSh 18,873 for 2 nights • ★ 4.95</p>
+      </div>
+</a>
+      <!-- Add more .home-card blocks as needed -->
+    </div>
+
+
+    <button class="carousel-arrow right">&#10095;</button>
+  </div>
+</section>
+
+
+
+
+
+
+
+  <!-------------------------------------------------------------------- parallax-container -------------------------------------------------------------------->
+<section class="parallax-container">
+  <div class="parallax-content">
+    <h1>My SmartHome Finder</h1>
+    <p>Discover unique destinations and experiences.</p>
+   <!--<button>Learn More</button>--> 
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-------------------------------------------------------------------- popular-homes -------------------------------------------------------------------->
+<section class="popular-homes">
+  <h2>Homes in Juja</h2>
+
+  <div class="carousel-wrapper">
+    <button class="carousel-arrow left">&#10094;</button>
+
+           <div class="homes-carousel" id="carousel">
+
+      <a href="house-detail.html?id=1" class="home-link">
+        <div class="home-card">
+          <div class="image-container">
+            <img src="images/housedesign1.jpg" alt="Condo in Mombasa">
+            <span class="badge available">Available</span>
+          </div>
+          <h3>Umoja</h3>
+          <p>KSh 24,328 for 1 month • ★ 5.0</p>
+        </div>
+      </a>
+
+
+
+    <a href="house-detail.html?id=2" class="home-link">
+      <div class="home-card">
+        <div class="image-container">
+          <img src="images/housedesign2.jpg" alt="Apartment in Mombasa">
+            <span class="badge available">Available</span>
+        </div>
+        <h3>Kayole</h3>
+        <p>KSh 24,328 for 1 month • ★ 5.0</p>
+      </div>
+    </a>
+
+    <a href="house-detail.html?id=3" class="home-link">
+          <div class="home-card">
+            <div class="image-container">
+              <img src="images/housedesign3.jpg" alt="Condo in Mombasa">
+              <span class="badge available">Available</span>
+            </div>
+            <h3>Jogo road</h3>
+            <p>KSh 24,328 for 2 nights • ★ 5.0</p>
+          </div>
+      </a>
+
+          <a href="house-detail.html?id=4" class="home-link">
+      <div class="home-card">
+        <div class="image-container">
+          <img src="images/housedesign4.jpg" alt="Apartment in Mombasa">
+          <span class="badge unavailable">Not available</span>
+        </div>
+        <h3>Pipe line</h3>
+        <p>KSh 18,873 for 2 nights • ★ 4.95</p>
+      </div>
+      </a>
+
+<a href="house-detail.html?id=5" class="home-link">      
+      <div class="home-card">
+        <div class="image-container">
+          <img src="images/housedesign5.jpg" alt="Condo in Mombasa">
+          <span class="badge available">Available</span>
+        </div>
+        <h3>Kabete</h3>
+        <p>KSh 24,328 for 2 nights • ★ 5.0</p>
+      </div>
+</a>
+
+<a href="house-detail.html?id=6" class="home-link">   
+      <div class="home-card">
+        <div class="image-container">
+          <img src="images/housedesign6.jpg" alt="Apartment in Mombasa">
+          <span class="badge available">Available</span>
+        </div>
+        <h3>Kasarani</h3>
+        <p>KSh 18,873 for 2 nights • ★ 4.95</p>
+      </div>
+</a>
+
+<a href="house-detail.html?id=7" class="home-link">   
+      <div class="home-card">
+        <div class="image-container">
+          <img src="images/housedesign7.jpg" alt="Condo in Mombasa">
+          <span class="badge unavailable">Not available</span>
+        </div>
+        <h3>Donholm</h3>
+        <p>KSh 24,328 for 2 nights • ★ 5.0</p>
+      </div>
+</a>
+
+<a href="house-detail.html?id=8" class="home-link">   
+      <div class="home-card">
+        <div class="image-container">
+          <img src="images/housedesign8.jpg" alt="Apartment in Mombasa">
+          <span class="badge available">Available</span>
+        </div>
+        <h3>Embakasi</h3>
+        <p>KSh 18,873 for 2 nights • ★ 4.95</p>
+      </div>
+</a>
+      <!-- Add more .home-card blocks as needed -->
+    </div>
+
+
+    <button class="carousel-arrow right">&#10095;</button>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-------------------------------------------------------------------- footer -------------------------------------------------------------------->
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-column about">
+      <h3><span class="logo">My SmartHome Finder</h3>
+      <p>Find your perfect space with ease. Whether you're looking for a cozy apartment, a family home, or a luxury getaway, we connect you to verified listings with trusted amenities and transparent pricing. Your next home is just a click away.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h4>EXPLORE</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services-page.html">Other Services </a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="SignIn.html">Sign In</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>OTHER SERVICES</h4>
+      <ul>
+        <li><a href="service-details.html?service=plumber">Plumber</a></li>
+        <li><a href="service-details.html?service=electrician">Electrician</a></li>
+        <li><a href="service-details.html?service=movers">Movers</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>CONTACT</h4>
+      <ul class="contact-info">
+        <li><i class="fas fa-map-marker-alt"></i> 254. Nairobi, Buruburu</li>
+        <li><i class="fas fa-phone-alt"></i> (+254)704155994 <br>(+254)114564954</li>
+        <li><i class="fas fa-envelope"></i> info@H2-Housing.com</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; copyright 2025 by <span class="highlight">My SmartHome Finder Digital Agency</span> | <a href="#">Privacy Policy</a></p>
+  </div>
+</footer>
+
+
+
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
